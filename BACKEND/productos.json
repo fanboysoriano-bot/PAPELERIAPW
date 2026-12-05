@@ -1,74 +1,77 @@
+
 [
-  {
-    "id": 1,
-    "nombre": "Cinta Adhesiva",
-    "precio": 15,
-    "descripcion": "Cinta adhesiva transparente para uso escolar y de oficina.",
-    "categoria": "Artículos",
-    "imagen": "https://placehold.co/600x400?text=Cinta+Adhesiva",
-    "stock": 50
-  },
-  {
-    "id": 2,
-    "nombre": "Engrapadora de Oficina",
-    "precio": 45,
-    "descripcion": "Engrapadora práctica para documentos y trabajos escolares.",
-    "categoria": "Artículos",
-    "imagen": "https://placehold.co/600x400?text=Engrapadora",
-    "stock": 30
-  },
-  {
-    "id": 3,
-    "nombre": "Set de Marcadores",
-    "precio": 35,
-    "descripcion": "Set de marcadores de colores para trabajos y actividades.",
-    "categoria": "Papel y Manualidades",
-    "imagen": "https://placehold.co/600x400?text=Marcadores",
-    "stock": 40
-  },
-  {
-    "id": 4,
-    "nombre": "Organizador de Escritorio",
-    "precio": 85,
-    "descripcion": "Organizador para mantener tus útiles escolares en orden.",
-    "categoria": "Artículos",
-    "imagen": "https://placehold.co/600x400?text=Organizador",
-    "stock": 20
-  },
-  {
-    "id": 5,
-    "nombre": "Caja de Plastilina",
-    "precio": 22,
-    "descripcion": "Plastilina de colores para actividades escolares y manualidades.",
-    "categoria": "Papel y Manualidades",
-    "imagen": "https://placehold.co/600x400?text=Plastilina",
-    "stock": 35
-  },
-  {
-    "id": 6,
-    "nombre": "Lápices de Colores",
-    "precio": 65,
-    "descripcion": "Juego de lápices de colores para dibujo y actividades escolares.",
-    "categoria": "Papel y Manualidades",
-    "imagen": "https://placehold.co/600x400?text=Lapices+de+Colores",
-    "stock": 25
-  },
-  {
-    "id": 7,
-    "nombre": "Hojas Blancas (100h)",
-    "precio": 25,
-    "descripcion": "Paquete de 100 hojas blancas para impresión y tareas.",
-    "categoria": "Papel",
-    "imagen": "https://placehold.co/600x400?text=Hojas+Blancas",
-    "stock": 60
-  },
-  {
-    "id": 8,
-    "nombre": "Hojas de Colores (50h)",
-    "precio": 30,
-    "descripcion": "Paquete de 50 hojas de colores para trabajos y manualidades.",
-    "categoria": "Papel",
-    "imagen": "https://placehold.co/600x400?text=Hojas+de+Colores",
-    "stock": 45
-  }
+    {
+        "id": 1,
+        "nombre": "Cinta Adhesiva",
+        "descripcion": "Transparente multiusos.",
+        "precio": 15,
+        "categoria": "Artículos",
+        "stock": 50,
+        "imagen": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQxwaBuzc4L_rytazIcyN1ZyHgcHy_isDLYdCwVXYY3kjJOJIR0PHY5oBCwfT0-UeK21ILehi4nvnAD6pp9g3uSGoo50Ri9QQAkLqfGhDgFt7TKivS3hJW5o5FP-t1XCRgLmUr9Y6s&usqp=CAc",
+        "etiqueta": "Esencial"
+    },
+    {
+        "id": 2,
+        "nombre": "Engrapadora de Oficina",
+        "descripcion": "Metálica resistente.",
+        "precio": 45,
+        "categoria": "Artículos",
+        "stock": 30,
+        "imagen": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQAMNrTgvnGgqwlKHwBbSyV_2Ql9tfi9taGYYMYaHRgr7__fUcglxRhgL7N1iHwZYac1XZR0-bsntz_tFC0NW6NUX8l_B_HsH6yYWrO5LIl&usqp=CAc"
+    },
+    {
+        "id": 3,
+        "nombre": "Set de Marcadores",
+        "descripcion": "Colores variados permanentes.",
+        "precio": 35,
+        "categoria": "Papel y Manualidades",
+        "stock": 40,
+        "imagen": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRI7tFNwzvuqKvdkeQ1UnJ8UOlzwcaUajg7DDaFMbHehM-6EmhZRWtOadoxh8WfU4meQZWipBPYvrn8ozZY5N71Hp5rjVWc6c4eLF_KZElhnm_VN_J_9wQqSE7xEahEWiTDDZWWPWKuwQ&usqp=CAc",
+        "etiqueta": "Nuevo"
+    },
+    {
+        "id": 4,
+        "nombre": "Organizador de Escritorio",
+        "descripcion": "Malla metálica negra.",
+        "precio": 85,
+        "categoria": "Artículos",
+        "stock": 20,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ29E_K5DyiC2b3lBEBQ4G5QT485tCQlKIIT2XGulG2eA&s=10"
+    },
+    {
+        "id": 5,
+        "nombre": "Caja de Plastilina",
+        "descripcion": "Barras de colores flexibles.",
+        "precio": 22,
+        "categoria": "Papel y Manualidades",
+        "stock": 35,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFrCJlP8cRWBLg2Eg1F_wAJx2naRfFeTWglNtD0NXdDA&s=10"
+    },
+    {
+        "id": 6,
+        "nombre": "Lápices de Colores",
+        "descripcion": "Caja con 24 piezas.",
+        "precio": 65,
+        "categoria": "Papel y Manualidades",
+        "stock": 25,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8qNDyNABkmu86LjNlAo1Tqx_KuTMr7CsvgB5Z9GNpbg&s"
+    },
+    {
+        "id": 7,
+        "nombre": "Hojas Blancas (100h)",
+        "descripcion": "Tamaño carta.",
+        "precio": 25,
+        "categoria": "Papel",
+        "stock": 60,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8Hirn8bjbtmY4-UvLNWX7HPfBuxUyCHowMDp2ogpa6w&s=10"
+    },
+    {
+        "id": 8,
+        "nombre": "Hojas de Colores (50h)",
+        "descripcion": "Colores surtidos.",
+        "precio": 30,
+        "categoria": "Papel",
+        "stock": 45,
+        "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTYGxyiW88KuK7WHr3nRDQYS5tohCVTUZLYFubUej5OA&s=10"
+    }
 ]

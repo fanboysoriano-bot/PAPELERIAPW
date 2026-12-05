@@ -1,16 +1,12 @@
-// ======================================
-// CONFIGURACIÓN
-// ======================================
 
 const API = '/api';
 
 let productos = [];
 let carrito = JSON.parse(localStorage.getItem('toxqui_carrito')) || [];
-let categoriaActual = 'Todos';
 
-// ======================================
+// =========================================
 // FUNCIONES GENERALES
-// ======================================
+// =========================================
 
 function formatoPrecio(cantidad) {
     return Number(cantidad).toLocaleString('es-MX', {
@@ -19,8 +15,8 @@ function formatoPrecio(cantidad) {
     });
 }
 
-function escaparHTML(valor) {
-    return String(valor).replace(/[&<>"']/g, caracter => ({
+function escaparHTML(texto) {
+    return String(texto ?? '').replace(/[&<>"']/g, caracter => ({
         '&': '&amp;',
         '<': '&lt;',
         '>': '&gt;',
@@ -34,13 +30,16 @@ function guardarCarrito() {
     actualizarContador();
 }
 
-function mostrarNotificacion(mensaje) {
+function mostrarNotificacion(mensaje, error = false) {
     const notificacion = document.getElementById('notificacion');
 
     notificacion.textContent = mensaje;
+    notificacion.classList.toggle('error', error);
     notificacion.classList.add('visible');
 
-    setTimeout(() => {
+    clearTimeout(window.temporizadorNotificacion);
+
+    window.temporizadorNotificacion = setTimeout(() => {
         notificacion.classList.remove('visible');
     }, 3000);
 }
@@ -53,27 +52,16 @@ function cerrarModal(id) {
     document.getElementById(id).classList.remove('visible');
 }
 
-// Cerrar modal al presionar fuera de su contenido
-document.querySelectorAll('.modal').forEach(modal => {
-    modal.addEventListener('click', event => {
-        if (event.target === modal) {
-            modal.classList.remove('visible');
-        }
-    });
-});
-
-// ======================================
-// CARGAR PRODUCTOS DEL BACKEND
-// ======================================
+// =========================================
+// CARGAR PRODUCTOS DESDE EL BACKEND
+// =========================================
 
 async function cargarProductos() {
-    const catalogo = document.getElementById('catalogo');
-
     try {
         const respuesta = await fetch(`${API}/productos`);
 
         if (!respuesta.ok) {
-            throw new Error('No fue posible consultar el catálogo.');
+            throw new Error('No se pudieron cargar los productos.');
         }
 
         productos = await respuesta.json();
@@ -83,112 +71,94 @@ async function cargarProductos() {
 
     } catch (error) {
         console.error(error);
-
-        catalogo.innerHTML = `
-            <p class="cargando">
-                No se pudo conectar con el servidor.
-                Intenta nuevamente más tarde.
-            </p>
-        `;
+        mostrarNotificacion('Error al cargar el catálogo.', true);
     }
 }
 
-// ======================================
-// MOSTRAR CATÁLOGO
-// ======================================
+// =========================================
+// MOSTRAR PRODUCTOS
+// =========================================
 
 function mostrarProductos() {
-    const catalogo = document.getElementById('catalogo');
+    const catalogoArticulos = document.querySelector('#articulos .grid-productos');
+    const catalogoPapel = document.querySelector('#papel .grid-productos');
 
-    const productosFiltrados = categoriaActual === 'Todos'
-        ? productos
-        : productos.filter(
-            producto => producto.categoria === categoriaActual
-        );
+    catalogoArticulos.innerHTML = '';
+    catalogoPapel.innerHTML = '';
 
-    if (productosFiltrados.length === 0) {
-        catalogo.innerHTML = `
-            <p class="cargando">No hay productos en esta categoría.</p>
+    productos.forEach(producto => {
+
+        const imagen = escaparHTML(producto.imagen || '');
+        const nombre = escaparHTML(producto.nombre);
+        const descripcion = escaparHTML(producto.descripcion);
+        const etiqueta = producto.etiqueta
+            ? `<div class="etiqueta-oferta">${escaparHTML(producto.etiqueta)}</div>`
+            : '';
+
+        const agotado = Number(producto.stock) <= 0;
+
+        const tarjeta = `
+            <article class="producto">
+
+                ${etiqueta}
+
+                <img
+                    src="${imagen}"
+                    alt="${nombre}"
+                    onerror="this.src='https://placehold.co/400x300?text=Producto'"
+                >
+
+                <div class="info-producto">
+
+                    <h4>${nombre}</h4>
+
+                    <p>${descripcion}</p>
+
+                    <span class="precio">
+                        ${formatoPrecio(producto.precio)} MXN
+                    </span>
+
+                    <button
+                        onclick="agregarCarrito(${Number(producto.id)})"
+                        ${agotado ? 'disabled' : ''}
+                    >
+                        ${agotado ? 'Agotado' : 'Agregar al carrito'}
+                    </button>
+
+                    <p class="estado-texto">
+                        ${agotado ? 'Sin existencias' : `Disponibles: ${Number(producto.stock)}`}
+                    </p>
+
+                </div>
+            </article>
         `;
-        return;
-    }
 
-    catalogo.innerHTML = productosFiltrados.map(producto => `
-        <article class="producto">
-
-            <img
-                src="${escaparHTML(producto.imagen)}"
-                alt="${escaparHTML(producto.nombre)}"
-                loading="lazy"
-                onerror="this.src='https://placehold.co/600x400?text=Producto'">
-
-            <div class="producto-info">
-
-                <span class="producto-categoria">
-                    ${escaparHTML(producto.categoria)}
-                </span>
-
-                <h3>${escaparHTML(producto.nombre)}</h3>
-
-                <p>${escaparHTML(producto.descripcion)}</p>
-
-                <div class="producto-precio">
-                    ${formatoPrecio(producto.precio)}
-                </div>
-
-                <div class="producto-stock">
-                    Disponibles: ${producto.stock}
-                </div>
-
-                <button
-                    class="btn-agregar"
-                    onclick="agregarCarrito(${producto.id})"
-                    ${producto.stock <= 0 ? 'disabled' : ''}>
-
-                    ${producto.stock <= 0
-                        ? 'Agotado'
-                        : 'Agregar al carrito'}
-
-                </button>
-
-            </div>
-        </article>
-    `).join('');
-}
-
-// ======================================
-// FILTRAR PRODUCTOS
-// ======================================
-
-function filtrarProductos(categoria, boton) {
-    categoriaActual = categoria;
-
-    document.querySelectorAll('.filtro').forEach(filtro => {
-        filtro.classList.remove('activo');
+        if (producto.categoria === 'Artículos') {
+            catalogoArticulos.insertAdjacentHTML('beforeend', tarjeta);
+        } else {
+            catalogoPapel.insertAdjacentHTML('beforeend', tarjeta);
+        }
     });
-
-    boton.classList.add('activo');
-
-    mostrarProductos();
 }
 
-// ======================================
-// CARRITO
-// ======================================
+// =========================================
+// AGREGAR PRODUCTOS AL CARRITO
+// =========================================
 
 function agregarCarrito(id) {
-    const producto = productos.find(p => p.id === id);
+    const producto = productos.find(p => Number(p.id) === Number(id));
 
     if (!producto) {
-        mostrarNotificacion('Producto no encontrado.');
+        mostrarNotificacion('Producto no encontrado.', true);
         return;
     }
 
-    const existente = carrito.find(item => item.id === id);
-    const cantidadActual = existente ? existente.cantidad : 0;
+    const existente = carrito.find(p => Number(p.id) === Number(id));
 
-    if (cantidadActual >= producto.stock) {
-        mostrarNotificacion('No hay más existencias disponibles.');
+    const cantidadActual = existente ? Number(existente.cantidad) : 0;
+
+    if (cantidadActual >= Number(producto.stock)) {
+        mostrarNotificacion('No hay más existencias disponibles.', true);
         return;
     }
 
@@ -202,34 +172,47 @@ function agregarCarrito(id) {
     }
 
     guardarCarrito();
-    mostrarNotificacion('Producto agregado al carrito.');
+
+    mostrarNotificacion(`${producto.nombre} agregado al carrito.`);
 }
 
+// =========================================
+// CONTADOR DEL CARRITO
+// =========================================
+
 function actualizarContador() {
+    const contador = document.getElementById('contadorCarrito');
+
     const cantidad = carrito.reduce(
-        (total, item) => total + item.cantidad,
+        (total, producto) => total + Number(producto.cantidad),
         0
     );
 
-    document.getElementById('contadorCarrito').textContent = cantidad;
+    contador.textContent = cantidad;
 }
+
+// =========================================
+// ABRIR CARRITO
+// =========================================
 
 function abrirCarrito() {
     mostrarCarrito();
     abrirModal('modalCarrito');
 }
 
+// =========================================
+// MOSTRAR CONTENIDO DEL CARRITO
+// =========================================
+
 function mostrarCarrito() {
     const contenido = document.getElementById('contenidoCarrito');
     const totalElemento = document.getElementById('totalCarrito');
 
-    let total = 0;
-
     if (carrito.length === 0) {
         contenido.innerHTML = `
             <div class="carrito-vacio">
-                <span>🛒</span>
-                <p>Tu carrito está vacío.</p>
+                <h3>Tu carrito está vacío</h3>
+                <p>Agrega productos para comenzar tu compra.</p>
             </div>
         `;
 
@@ -237,69 +220,94 @@ function mostrarCarrito() {
         return;
     }
 
+    let total = 0;
+
     contenido.innerHTML = carrito.map(item => {
-        const producto = productos.find(p => p.id === item.id);
+
+        const producto = productos.find(
+            p => Number(p.id) === Number(item.id)
+        );
 
         if (!producto) return '';
 
-        const subtotal = producto.precio * item.cantidad;
+        const subtotal = Number(producto.precio) * Number(item.cantidad);
+
         total += subtotal;
 
         return `
             <div class="item-carrito">
 
-                <div>
+                <div class="info-item-carrito">
+
                     <h4>${escaparHTML(producto.nombre)}</h4>
-                    <small>
-                        ${formatoPrecio(producto.precio)} por unidad
-                    </small>
+
                     <p>
-                        Subtotal: ${formatoPrecio(subtotal)}
+                        ${formatoPrecio(producto.precio)} por unidad
                     </p>
+
+                    <p>
+                        Subtotal: <strong>${formatoPrecio(subtotal)}</strong>
+                    </p>
+
                 </div>
 
                 <div class="controles-cantidad">
 
-                    <button onclick="cambiarCantidad(${producto.id}, -1)">
-                        -
+                    <button
+                        onclick="cambiarCantidad(${Number(item.id)}, -1)"
+                    >
+                        −
                     </button>
 
-                    <strong>${item.cantidad}</strong>
-
-                    <button onclick="cambiarCantidad(${producto.id}, 1)">
-                        +
-                    </button>
+                    <span>${Number(item.cantidad)}</span>
 
                     <button
-                        class="eliminar"
-                        onclick="eliminarCarrito(${producto.id})">
-                        ×
+                        onclick="cambiarCantidad(${Number(item.id)}, 1)"
+                    >
+                        +
                     </button>
 
                 </div>
 
+                <button
+                    class="eliminar"
+                    onclick="eliminarCarrito(${Number(item.id)})"
+                >
+                    Eliminar
+                </button>
+
             </div>
         `;
+
     }).join('');
 
     totalElemento.textContent = formatoPrecio(total);
 }
 
+// =========================================
+// MODIFICAR CANTIDADES
+// =========================================
+
 function cambiarCantidad(id, cambio) {
-    const item = carrito.find(p => p.id === id);
-    const producto = productos.find(p => p.id === id);
+    const item = carrito.find(
+        p => Number(p.id) === Number(id)
+    );
+
+    const producto = productos.find(
+        p => Number(p.id) === Number(id)
+    );
 
     if (!item || !producto) return;
 
-    const nuevaCantidad = item.cantidad + cambio;
+    const nuevaCantidad = Number(item.cantidad) + cambio;
 
     if (nuevaCantidad <= 0) {
         eliminarCarrito(id);
         return;
     }
 
-    if (nuevaCantidad > producto.stock) {
-        mostrarNotificacion('No hay suficientes existencias.');
+    if (nuevaCantidad > Number(producto.stock)) {
+        mostrarNotificacion('No hay suficiente inventario.', true);
         return;
     }
 
@@ -309,158 +317,162 @@ function cambiarCantidad(id, cambio) {
     mostrarCarrito();
 }
 
+// =========================================
+// ELIMINAR PRODUCTOS
+// =========================================
+
 function eliminarCarrito(id) {
-    carrito = carrito.filter(item => item.id !== id);
+    carrito = carrito.filter(
+        p => Number(p.id) !== Number(id)
+    );
 
     guardarCarrito();
     mostrarCarrito();
 
-    mostrarNotificacion('Producto eliminado.');
+    mostrarNotificacion('Producto eliminado del carrito.');
 }
 
-// ======================================
-// FINALIZAR COMPRA
-// ======================================
+// =========================================
+// CALCULAR TOTAL
+// =========================================
 
 function calcularTotal() {
     return carrito.reduce((total, item) => {
-        const producto = productos.find(p => p.id === item.id);
 
-        return total + (
-            producto
-                ? producto.precio * item.cantidad
-                : 0
+        const producto = productos.find(
+            p => Number(p.id) === Number(item.id)
         );
+
+        if (!producto) return total;
+
+        return total +
+            Number(producto.precio) * Number(item.cantidad);
+
     }, 0);
 }
 
+// =========================================
+// INICIAR CHECKOUT
+// =========================================
+
 function abrirCheckout() {
     if (carrito.length === 0) {
-        mostrarNotificacion('Agrega productos antes de comprar.');
+        mostrarNotificacion('Agrega productos antes de continuar.', true);
         return;
     }
-
-    cerrarModal('modalCarrito');
 
     document.getElementById('totalCheckout').textContent =
         formatoPrecio(calcularTotal());
 
+    cerrarModal('modalCarrito');
     abrirModal('modalCheckout');
 }
 
-// Mostrar u ocultar dirección
-document.getElementById('entrega').addEventListener('change', event => {
+// =========================================
+// MOSTRAR / OCULTAR DIRECCIÓN
+// =========================================
+
+document.getElementById('entrega').addEventListener('change', function () {
+
     const contenedor = document.getElementById('contenedorDireccion');
     const direccion = document.getElementById('direccion');
 
-    const esDomicilio = event.target.value === 'domicilio';
-
-    contenedor.classList.toggle('oculto', !esDomicilio);
-    direccion.required = esDomicilio;
-
-    if (!esDomicilio) {
+    if (this.value === 'domicilio') {
+        contenedor.classList.remove('oculto');
+        direccion.required = true;
+    } else {
+        contenedor.classList.add('oculto');
+        direccion.required = false;
         direccion.value = '';
     }
+
 });
 
-// ======================================
-// ENVIAR PEDIDO AL BACKEND
-// ======================================
+// =========================================
+// REGISTRAR PEDIDO
+// =========================================
 
-document.getElementById('formCompra').addEventListener(
-    'submit',
-    async event => {
+document.getElementById('formCompra').addEventListener('submit', async function (evento) {
 
-        event.preventDefault();
+    evento.preventDefault();
 
-        if (carrito.length === 0) {
-            mostrarNotificacion('Tu carrito está vacío.');
-            return;
-        }
-
-        const boton = document.getElementById('btnConfirmar');
-
-        const datos = {
-            cliente: document.getElementById('cliente').value.trim(),
-            telefono: document.getElementById('telefono').value.trim(),
-            entrega: document.getElementById('entrega').value,
-            direccion: document.getElementById('direccion').value.trim(),
-            pago: document.getElementById('pago').value,
-
-            productos: carrito.map(item => ({
-                id: item.id,
-                cantidad: item.cantidad
-            }))
-        };
-
-        boton.disabled = true;
-        boton.textContent = 'Registrando pedido...';
-
-        try {
-            const respuesta = await fetch(`${API}/pedidos`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(datos)
-            });
-
-            const resultado = await respuesta.json();
-
-            if (!respuesta.ok) {
-                throw new Error(
-                    resultado.mensaje || 'No se pudo registrar el pedido.'
-                );
-            }
-
-            const pedido = resultado.pedido;
-
-            // Guardar el teléfono para facilitar futuras consultas
-            localStorage.setItem(
-                'toxqui_telefono',
-                datos.telefono
-            );
-
-            // Vaciar carrito después de confirmar el pedido
-            carrito = [];
-            guardarCarrito();
-
-            cerrarModal('modalCheckout');
-
-            document.getElementById('formCompra').reset();
-
-            document.getElementById('contenedorDireccion')
-                .classList.add('oculto');
-
-            await cargarProductos();
-
-            mostrarNotificacion(
-                `¡Pedido registrado! Folio: ${pedido.folio}`
-            );
-
-            // Mostrar confirmación
-            alert(
-                `¡Gracias por tu compra!\n\n` +
-                `Folio: ${pedido.folio}\n` +
-                `Cliente: ${pedido.cliente}\n` +
-                `Total: ${formatoPrecio(pedido.total)}\n` +
-                `Estado: ${pedido.estado}\n\n` +
-                `Tu pedido quedó registrado correctamente.`
-            );
-
-        } catch (error) {
-            console.error(error);
-            mostrarNotificacion(error.message);
-        } finally {
-            boton.disabled = false;
-            boton.textContent = 'Confirmar pedido';
-        }
+    if (carrito.length === 0) {
+        mostrarNotificacion('Tu carrito está vacío.', true);
+        return;
     }
-);
 
-// ======================================
+    const boton = document.getElementById('btnConfirmar');
+
+    const datos = {
+        cliente: document.getElementById('cliente').value.trim(),
+        telefono: document.getElementById('telefono').value.trim(),
+        entrega: document.getElementById('entrega').value,
+        direccion: document.getElementById('direccion').value.trim(),
+        pago: document.getElementById('pago').value,
+        productos: carrito.map(item => ({
+            id: item.id,
+            cantidad: Number(item.cantidad)
+        }))
+    };
+
+    if (!datos.cliente || !datos.telefono || !datos.entrega || !datos.pago) {
+        mostrarNotificacion('Completa todos los campos.', true);
+        return;
+    }
+
+    if (datos.entrega === 'domicilio' && !datos.direccion) {
+        mostrarNotificacion('Ingresa tu dirección de entrega.', true);
+        return;
+    }
+
+    boton.disabled = true;
+    boton.textContent = 'Registrando pedido...';
+
+    try {
+        const respuesta = await fetch(`${API}/pedidos`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(datos)
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.mensaje || resultado.error || 'No se pudo registrar el pedido.');
+        }
+
+        carrito = [];
+        guardarCarrito();
+
+        await cargarProductos();
+
+        cerrarModal('modalCheckout');
+
+        document.getElementById('formCompra').reset();
+        document.getElementById('contenedorDireccion').classList.add('oculto');
+
+        localStorage.setItem('toxqui_telefono', datos.telefono);
+
+        mostrarNotificacion(
+            `¡Pedido registrado! Folio: ${resultado.folio || 'Generado correctamente'}`
+        );
+
+    } catch (error) {
+        console.error(error);
+        mostrarNotificacion(error.message, true);
+
+    } finally {
+        boton.disabled = false;
+        boton.textContent = 'Confirmar pedido';
+    }
+
+});
+
+// =========================================
 // CONSULTAR PEDIDOS
-// ======================================
+// =========================================
 
 function mostrarPedidos() {
     document.getElementById('listaPedidos').innerHTML = '';
@@ -468,63 +480,74 @@ function mostrarPedidos() {
     const telefonoGuardado = localStorage.getItem('toxqui_telefono');
 
     if (telefonoGuardado) {
-        document.getElementById('telefonoConsulta').value =
-            telefonoGuardado;
+        document.getElementById('telefonoConsulta').value = telefonoGuardado;
     }
 
     abrirModal('modalPedidos');
 }
 
-document.getElementById('formConsultarPedidos').addEventListener(
-    'submit',
-    async event => {
+document.getElementById('formConsultarPedidos').addEventListener('submit', async function (evento) {
 
-        event.preventDefault();
+    evento.preventDefault();
 
-        const telefono = document.getElementById(
-            'telefonoConsulta'
-        ).value.trim();
+    const telefono = document.getElementById('telefonoConsulta').value.trim();
+    const lista = document.getElementById('listaPedidos');
 
-        const lista = document.getElementById('listaPedidos');
+    lista.innerHTML = '<p>Consultando pedidos...</p>';
 
-        lista.innerHTML = '<p>Consultando pedidos...</p>';
+    try {
+        const respuesta = await fetch(
+            `${API}/pedidos?telefono=${encodeURIComponent(telefono)}`
+        );
 
-        try {
-            const respuesta = await fetch(
-                `${API}/pedidos?telefono=${encodeURIComponent(telefono)}`
-            );
+        const pedidos = await respuesta.json();
 
-            const pedidos = await respuesta.json();
+        if (!respuesta.ok) {
+            throw new Error(pedidos.mensaje || 'No se pudieron consultar los pedidos.');
+        }
 
-            if (!respuesta.ok) {
-                throw new Error(
-                    pedidos.mensaje || 'No fue posible consultar los pedidos.'
-                );
-            }
+        if (!Array.isArray(pedidos) || pedidos.length === 0) {
+            lista.innerHTML = `
+                <div class="carrito-vacio">
+                    <p>No encontramos pedidos asociados a ese teléfono.</p>
+                </div>
+            `;
+            return;
+        }
 
-            if (pedidos.length === 0) {
-                lista.innerHTML = `
-                    <div class="carrito-vacio">
-                        <span>📦</span>
-                        <p>No encontramos pedidos con ese teléfono.</p>
-                    </div>
-                `;
-                return;
-            }
+        lista.innerHTML = pedidos.map(pedido => {
 
-            lista.innerHTML = pedidos.map(pedido => `
-                <article class="pedido-card">
+            const productosPedido = (pedido.productos || []).map(item => `
+                <p>
+                    ${escaparHTML(item.nombre || 'Producto')}
+                    × ${Number(item.cantidad)}
+                </p>
+            `).join('');
+
+            return `
+                <div class="pedido-card">
 
                     <h3>Pedido ${escaparHTML(pedido.folio)}</h3>
 
                     <p>
                         <strong>Fecha:</strong>
-                        ${new Date(pedido.fecha).toLocaleString('es-MX')}
+                        ${escaparHTML(pedido.fecha || 'No disponible')}
                     </p>
 
                     <p>
                         <strong>Cliente:</strong>
                         ${escaparHTML(pedido.cliente)}
+                    </p>
+
+                    <p>
+                        <strong>Productos:</strong>
+                    </p>
+
+                    ${productosPedido}
+
+                    <p>
+                        <strong>Total:</strong>
+                        ${formatoPrecio(pedido.total)}
                     </p>
 
                     <p>
@@ -534,58 +557,51 @@ document.getElementById('formConsultarPedidos').addEventListener(
                             : 'Recoger en tienda'}
                     </p>
 
-                    <p>
-                        <strong>Dirección:</strong>
-                        ${escaparHTML(pedido.direccion)}
-                    </p>
-
-                    <p>
-                        <strong>Productos:</strong>
-                    </p>
-
-                    ${pedido.productos.map(item => `
-                        <p>
-                            ${item.cantidad} x ${escaparHTML(item.nombre)}
-                            — ${formatoPrecio(item.subtotal)}
-                        </p>
-                    `).join('')}
-
                     <span class="pedido-estado">
-                        ${escaparHTML(pedido.estado)}
+                        ${escaparHTML(pedido.estado || 'Registrado')}
                     </span>
 
-                    <p>
-                        <strong>Total:</strong>
-                        ${formatoPrecio(pedido.total)}
-                    </p>
-
-                    <p>
-                        <strong>Pago:</strong>
-                        ${pedido.pago === 'simulado'
-                            ? 'Pago electrónico simulado'
-                            : 'Efectivo'}
-                    </p>
-
-                </article>
-            `).join('');
-
-        } catch (error) {
-            console.error(error);
-
-            lista.innerHTML = `
-                <p>${escaparHTML(error.message)}</p>
+                </div>
             `;
-        }
+
+        }).join('');
+
+    } catch (error) {
+        console.error(error);
+        lista.innerHTML = `<p>${escaparHTML(error.message)}</p>`;
     }
-);
 
-// ======================================
-// INICIALIZAR SISTEMA
-// ======================================
+});
 
-document.addEventListener('DOMContentLoaded', () => {
-    cargarProductos();
+// =========================================
+// CERRAR MODALES AL HACER CLIC FUERA
+// =========================================
 
-    document.getElementById('telefonoConsulta').value =
-        localStorage.getItem('toxqui_telefono') || '';
+document.querySelectorAll('.modal').forEach(modal => {
+
+    modal.addEventListener('click', function (evento) {
+
+        if (evento.target === modal) {
+            modal.classList.remove('visible');
+        }
+
+    });
+
+});
+
+// =========================================
+// INICIALIZACIÓN
+// =========================================
+
+document.addEventListener('DOMContentLoaded', async () => {
+
+    const telefonoGuardado = localStorage.getItem('toxqui_telefono');
+
+    if (telefonoGuardado) {
+        document.getElementById('telefono').value = telefonoGuardado;
+        document.getElementById('telefonoConsulta').value = telefonoGuardado;
+    }
+
+    await cargarProductos();
+
 });

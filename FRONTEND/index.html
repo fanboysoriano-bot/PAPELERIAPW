@@ -1,207 +1,396 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Papelería Toxqui: artículos escolares, oficina, papel y manualidades.">
-    <title>Papelería Toxqui | Papelería y Variedades</title>
+    <title>Papelería Toxqui | Todo para tu Escuela y Oficina</title>
     <link rel="stylesheet" href="estilos.css">
 </head>
-
 <body>
 
-    <header class="encabezado">
-        <div class="contenedor navegacion">
-            <a href="#" class="logo">
-                <span class="logo-icono">✏️</span>
-                <span>
-                    <strong>Papelería Toxqui</strong>
-                    <small>Papelería y Variedades</small>
-                </span>
-            </a>
+    <!-- MENÚ DE NAVEGACIÓN ORIGINAL -->
+    <nav id="menu-principal">
+        <ul>
+            <li><a href="#articulos">Artículos</a></li>
+            <li><a href="#papel">Papel y Manualidades</a></li>
+            <li><a href="#video-tutorial">Tutorial</a></li>
+            <li><a href="#impresiones">Impresiones</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
 
-            <nav>
-                <a href="#articulos">Artículos</a>
-                <a href="#manualidades">Manualidades</a>
-                <a href="#tutorial">Tutorial</a>
-                <a href="#impresiones">Impresiones</a>
-                <a href="#contacto">Contacto</a>
-            </nav>
+        <!-- NUEVAS ACCIONES DEL CARRITO -->
+        <div class="acciones-carrito">
+            <button class="btn-pedidos" onclick="mostrarPedidos()">
+                Mis pedidos
+            </button>
 
-            <div class="acciones-nav">
-                <button class="btn-pedidos" onclick="mostrarPedidos()">
-                    Mis pedidos
-                </button>
+            <button class="btn-carrito" onclick="abrirCarrito()">
+                🛒 Carrito
+                <span id="contadorCarrito">0</span>
+            </button>
+        </div>
+    </nav>
 
-                <button class="btn-carrito" onclick="abrirCarrito()">
-                    🛒 Carrito
-                    <span id="contadorCarrito">0</span>
-                </button>
+    <!-- CABECERA ORIGINAL -->
+    <header id="header-negocio">
+        <div class="contenedor-logo-header">
+            <img
+                src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png"
+                alt="Logotipo Papelería Toxqui"
+                class="logo-grande"
+            >
+
+            <div class="textos-header">
+                <h1>Papelería Toxqui</h1>
+                <p>Papelería y Variedades</p>
             </div>
         </div>
     </header>
 
-    <main>
+    <!-- CONTENEDOR PRINCIPAL ORIGINAL -->
+    <div class="contenedor-principal">
+        <main>
 
-        <section class="hero">
-            <div class="contenedor hero-contenido">
-                <div>
-                    <span class="etiqueta">Todo para tus actividades</span>
-                    <h1>¡Bienvenido a<br><span>Papelería Toxqui!</span></h1>
-                    <p>
-                        Encuentra artículos escolares, productos de oficina,
-                        materiales para manualidades y mucho más.
-                    </p>
-                    <a href="#articulos" class="btn-principal">
-                        Ver productos
-                    </a>
-                </div>
+            <p class="instruccion">
+                Selecciona los productos que deseas comprar:
+            </p>
 
-                <div class="hero-imagen">
-                    <div class="hero-icono">📚</div>
-                    <div class="hero-decoracion">✏️ ✂️ 📐</div>
+            <!-- ARTÍCULOS DE ESCRITORIO -->
+            <div id="articulos">
+
+                <h2 class="categoria-titulo">
+                    Artículos de Escritorio y Oficina
+                </h2>
+
+                <div class="grid-productos">
+
+                    <!-- PRODUCTO 1 -->
+                    <article class="producto">
+                        <div class="etiqueta-oferta">Esencial</div>
+
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQxwaBuzc4L_rytazIcyN1ZyHgcHy_isDLYdCwVXYY3kjJOJIR0PHY5oBCwfT0-UeK21ILehi4nvnAD6pp9g3uSGoo50Ri9QQAkLqfGhDgFt7TKivS3hJW5o5FP-t1XCRgLmUr9Y6s&usqp=CAc"
+                            alt="Cinta adhesiva"
+                        >
+
+                        <div class="info-producto">
+                            <h4>Cinta Adhesiva</h4>
+                            <p>Transparente multiusos.</p>
+                            <span class="precio">$15.00 MXN</span>
+
+                            <button onclick="agregarCarrito(1)">
+                                Agregar al carrito
+                            </button>
+
+                            <p class="estado-texto">
+                                Disponible para compra
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCTO 2 -->
+                    <article class="producto">
+                        <img
+                            src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQAMNrTgvnGgqwlKHwBbSyV_2Ql9tfi9taGYYMYaHRgr7__fUcglxRhgL7N1iHwZYac1XZR0-bsntz_tFC0NW6NUX8l_B_HsH6yYWrO5LIl&usqp=CAc"
+                            alt="Engrapadora"
+                        >
+
+                        <div class="info-producto">
+                            <h4>Engrapadora de Oficina</h4>
+                            <p>Metálica resistente.</p>
+                            <span class="precio">$45.00 MXN</span>
+
+                            <button onclick="agregarCarrito(2)">
+                                Agregar al carrito
+                            </button>
+
+                            <p class="estado-texto">
+                                Disponible para compra
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCTO 3 -->
+                    <article class="producto">
+                        <div class="etiqueta-oferta">Nuevo</div>
+
+                        <img
+                            src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRI7tFNwzvuqKvdkeQ1UnJ8UOlzwcaUajg7DDaFMbHehM-6EmhZRWtOadoxh8WfU4meQZWipBPYvrn8ozZY5N71Hp5rjVWc6c4eLF_KZElhnm_VN_J_9wQqSE7xEahEWiTDDZWWPWKuwQ&usqp=CAc"
+                            alt="Marcadores"
+                        >
+
+                        <div class="info-producto">
+                            <h4>Set de Marcadores</h4>
+                            <p>Colores variados permanentes.</p>
+                            <span class="precio">$35.00 MXN</span>
+
+                            <button onclick="agregarCarrito(3)">
+                                Agregar al carrito
+                            </button>
+
+                            <p class="estado-texto">
+                                Disponible para compra
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCTO 4 -->
+                    <article class="producto">
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ29E_K5DyiC2b3lBEBQ4G5QT485tCQlKIIT2XGulG2eA&s=10"
+                            alt="Organizador de escritorio"
+                        >
+
+                        <div class="info-producto">
+                            <h4>Organizador de Escritorio</h4>
+                            <p>Malla metálica negra.</p>
+                            <span class="precio">$85.00 MXN</span>
+
+                            <button onclick="agregarCarrito(4)">
+                                Agregar al carrito
+                            </button>
+
+                            <p class="estado-texto">
+                                Disponible para compra
+                            </p>
+                        </div>
+                    </article>
+
                 </div>
             </div>
-        </section>
 
-        <section class="seccion productos-seccion" id="articulos">
-            <div class="contenedor">
-                <div class="titulo-seccion">
-                    <span class="etiqueta">Nuestro catálogo</span>
-                    <h2>Artículos disponibles</h2>
-                    <p>Selecciona tus productos y agrégalos al carrito.</p>
-                </div>
+            <!-- PAPEL Y MANUALIDADES -->
+            <div id="papel" style="margin-top: 40px;">
 
-                <div class="filtros">
-                    <button class="filtro activo" onclick="filtrarProductos('Todos', this)">
-                        Todos
-                    </button>
-                    <button class="filtro" onclick="filtrarProductos('Artículos', this)">
-                        Artículos
-                    </button>
-                    <button class="filtro" onclick="filtrarProductos('Papel', this)">
-                        Papel
-                    </button>
-                    <button class="filtro" onclick="filtrarProductos('Papel y Manualidades', this)">
-                        Manualidades
-                    </button>
-                </div>
+                <h2 class="categoria-titulo">
+                    Papel y Manualidades
+                </h2>
 
-                <div id="catalogo" class="catalogo">
-                    <p class="cargando">Cargando productos...</p>
+                <div class="grid-productos">
+
+                    <!-- PRODUCTO 5 -->
+                    <article class="producto">
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFrCJlP8cRWBLg2Eg1F_wAJx2naRfFeTWglNtD0NXdDA&s=10"
+                            alt="Plastilina"
+                        >
+
+                        <div class="info-producto">
+                            <h4>Caja de Plastilina</h4>
+                            <p>Barras de colores flexibles.</p>
+                            <span class="precio">$22.00 MXN</span>
+
+                            <button onclick="agregarCarrito(5)">
+                                Agregar al carrito
+                            </button>
+
+                            <p class="estado-texto">
+                                Disponible para compra
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCTO 6 -->
+                    <article class="producto">
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8qNDyNABkmu86LjNlAo1Tqx_KuTMr7CsvgB5Z9GNpbg&s"
+                            alt="Colores de madera"
+                        >
+
+                        <div class="info-producto">
+                            <h4>Lápices de Colores</h4>
+                            <p>Caja con 24 piezas.</p>
+                            <span class="precio">$65.00 MXN</span>
+
+                            <button onclick="agregarCarrito(6)">
+                                Agregar al carrito
+                            </button>
+
+                            <p class="estado-texto">
+                                Disponible para compra
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCTO 7 -->
+                    <article class="producto">
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8Hirn8bjbtmY4-UvLNWX7HPfBuxUyCHowMDp2ogpa6w&s=10"
+                            alt="Hojas blancas"
+                        >
+
+                        <div class="info-producto">
+                            <h4>Hojas Blancas (100h)</h4>
+                            <p>Tamaño carta.</p>
+                            <span class="precio">$25.00 MXN</span>
+
+                            <button onclick="agregarCarrito(7)">
+                                Agregar al carrito
+                            </button>
+
+                            <p class="estado-texto">
+                                Disponible para compra
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCTO 8 -->
+                    <article class="producto">
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTYGxyiW88KuK7WHr3nRDQYS5tohCVTUZLYFubUej5OA&s=10"
+                            alt="Hojas de colores"
+                        >
+
+                        <div class="info-producto">
+                            <h4>Hojas de Colores (50h)</h4>
+                            <p>Colores surtidos.</p>
+                            <span class="precio">$30.00 MXN</span>
+
+                            <button onclick="agregarCarrito(8)">
+                                Agregar al carrito
+                            </button>
+
+                            <p class="estado-texto">
+                                Disponible para compra
+                            </p>
+                        </div>
+                    </article>
+
                 </div>
             </div>
-        </section>
 
-        <section class="seccion tutorial" id="tutorial">
-            <div class="contenedor tutorial-contenido">
-                <div>
-                    <span class="etiqueta">Aprende y crea</span>
-                    <h2>¡Inspírate con nuevas ideas!</h2>
-                    <p>
-                        Descubre actividades y manualidades que puedes
-                        realizar con los materiales de nuestra papelería.
-                    </p>
-                </div>
+            <!-- BOTÓN DE COMPRA -->
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="comprar" onclick="abrirCarrito()">
+                    Ver carrito y comprar
+                </button>
+            </div>
 
-                <div class="video-contenedor">
+            <!-- TUTORIAL ORIGINAL -->
+            <div
+                id="video-tutorial"
+                class="seccion-video"
+                style="margin-top: 40px;"
+            >
+                <h2
+                    class="categoria-titulo"
+                    style="border-left-color: #e74c3c; margin-bottom: 5px;"
+                >
+                    Rincón Creativo: Tutorial de Manualidades
+                </h2>
+
+                <p style="font-size: 15px; color: #4a5568;">
+                    Aprende a realizar divertidas figuras de papel
+                    para tus trabajos escolares.
+                </p>
+
+                <div class="contenedor-video">
                     <iframe
                         src="https://www.youtube.com/embed/btcmfyfcvHE"
-                        title="Tutorial de manualidades"
-                        allowfullscreen>
-                    </iframe>
+                        title="Tutorial de origami"
+                        frameborder="0"
+                        allowfullscreen
+                    ></iframe>
                 </div>
             </div>
-        </section>
 
-        <section class="seccion impresiones" id="impresiones">
-            <div class="contenedor impresiones-contenido">
-                <div class="impresiones-icono">🖨️</div>
-                <div>
-                    <span class="etiqueta">También estamos para ayudarte</span>
-                    <h2>¿Necesitas impresiones o copias?</h2>
-                    <p>
-                        Contáctanos para consultar nuestros servicios
-                        de impresión y copiado.
-                    </p>
-                    <a
-                        href="https://wa.me/525538006146"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn-principal">
-                        Contactar por WhatsApp
-                    </a>
-                </div>
+            <!-- WHATSAPP ORIGINAL -->
+            <div
+                id="impresiones"
+                class="seccion-whatsapp"
+                style="margin-top: 40px;"
+            >
+                <h3>
+                    📱 ¿Necesitas impresiones o copias urgentes?
+                </h3>
+
+                <p>
+                    Envía tus documentos directamente a nuestro
+                    número por WhatsApp.
+                </p>
+
+                <a
+                    href="https://wa.me/525538006146?text=Hola,%20necesito%20imprimir%20unos%20documentos:"
+                    target="_blank"
+                    class="btn-wa"
+                >
+                    💬 Enviar documentos por WhatsApp
+                    (55 38 00 61 46)
+                </a>
             </div>
-        </section>
 
-        <section class="seccion contacto" id="contacto">
-            <div class="contenedor">
-                <div class="titulo-seccion">
-                    <span class="etiqueta">Estamos para atenderte</span>
-                    <h2>Contáctanos</h2>
-                </div>
+        </main>
+    </div>
 
-                <div class="contacto-grid">
-                    <div class="contacto-item">
-                        <span>📍</span>
-                        <h3>Ubicación</h3>
-                        <p>Colonia San Andrés de la Cañada, Ecatepec de Morelos.</p>
-                        <p>C.P. 55300</p>
-                    </div>
+    <!-- FOOTER ORIGINAL -->
+    <footer id="contacto">
+        <p>
+            &copy; 2026 Papelería Toxqui.
+            Todos los derechos reservados.
+        </p>
 
-                    <div class="contacto-item">
-                        <span>📞</span>
-                        <h3>Teléfono</h3>
-                        <p>55 38 00 61 46</p>
-                    </div>
+        <p>
+            📍 Dirección: Ecatepec de Morelos,
+            Colonia San Andrés de la Cañada, C.P. 55300
+        </p>
 
-                    <div class="contacto-item">
-                        <span>✉️</span>
-                        <h3>Correo electrónico</h3>
-                        <p>toxquironaldo58@gmail.com</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <p>
+            📞 Teléfono / WhatsApp: 55 38 00 61 46
+        </p>
 
-    </main>
-
-    <footer class="footer">
-        <div class="contenedor">
-            <h3>Papelería Toxqui</h3>
-            <p>Papelería y Variedades</p>
-            <p>© 2026 Papelería Toxqui. Todos los derechos reservados.</p>
-        </div>
+        <p>
+            📧 Correo Electrónico: toxquironaldo58@gmail.com
+        </p>
     </footer>
 
-    <!-- VENTANA DEL CARRITO -->
+    <!-- ================================== -->
+    <!-- MODAL DEL CARRITO -->
+    <!-- ================================== -->
+
     <div class="modal" id="modalCarrito">
         <div class="modal-contenido">
-            <button class="cerrar" onclick="cerrarModal('modalCarrito')">×</button>
+
+            <button class="cerrar" onclick="cerrarModal('modalCarrito')">
+                &times;
+            </button>
 
             <h2>🛒 Mi carrito</h2>
-            <p class="modal-descripcion">Revisa tus productos antes de continuar.</p>
+
+            <p class="modal-descripcion">
+                Revisa los productos que deseas comprar.
+            </p>
 
             <div id="contenidoCarrito"></div>
 
             <div class="total-carrito">
                 <span>Total:</span>
-                <strong id="totalCarrito">$0.00</strong>
+                <strong id="totalCarrito">$0.00 MXN</strong>
             </div>
 
-            <button class="btn-principal btn-completo" onclick="abrirCheckout()">
+            <button
+                class="comprar btn-completo"
+                onclick="abrirCheckout()"
+            >
                 Continuar con la compra
             </button>
+
         </div>
     </div>
 
-    <!-- VENTANA DE COMPRA -->
+    <!-- ================================== -->
+    <!-- MODAL DE FINALIZAR COMPRA -->
+    <!-- ================================== -->
+
     <div class="modal" id="modalCheckout">
         <div class="modal-contenido">
-            <button class="cerrar" onclick="cerrarModal('modalCheckout')">×</button>
 
-            <h2>Finalizar pedido</h2>
+            <button class="cerrar" onclick="cerrarModal('modalCheckout')">
+                &times;
+            </button>
+
+            <h2>Finalizar compra</h2>
+
             <p class="modal-descripcion">
                 Completa tus datos para registrar tu pedido.
             </p>
@@ -213,16 +402,18 @@
                     type="text"
                     id="cliente"
                     maxlength="100"
-                    placeholder="Tu nombre"
-                    required>
+                    placeholder="Escribe tu nombre"
+                    required
+                >
 
-                <label for="telefono">Número de teléfono</label>
+                <label for="telefono">Teléfono</label>
                 <input
                     type="tel"
                     id="telefono"
                     maxlength="20"
-                    placeholder="Tu número de contacto"
-                    required>
+                    placeholder="55 0000 0000"
+                    required
+                >
 
                 <label for="entrega">Forma de entrega</label>
                 <select id="entrega" required>
@@ -236,64 +427,88 @@
                     <textarea
                         id="direccion"
                         maxlength="250"
-                        placeholder="Calle, número, colonia y referencias"></textarea>
+                        placeholder="Calle, número, colonia y referencias"
+                    ></textarea>
                 </div>
 
                 <label for="pago">Forma de pago</label>
                 <select id="pago" required>
                     <option value="">Selecciona una opción</option>
-                    <option value="efectivo">Efectivo al recibir o recoger</option>
-                    <option value="simulado">Pago electrónico (simulación)</option>
+                    <option value="efectivo">Efectivo</option>
+                    <option value="simulado">
+                        Pago electrónico simulado
+                    </option>
                 </select>
 
                 <div class="aviso-pago">
                     El pago electrónico es únicamente una simulación.
-                    No ingreses datos bancarios ni números de tarjetas.
+                    No ingreses datos de tarjetas bancarias.
                 </div>
 
                 <div class="resumen-checkout">
                     <span>Total del pedido:</span>
-                    <strong id="totalCheckout">$0.00</strong>
+                    <strong id="totalCheckout">$0.00 MXN</strong>
                 </div>
 
-                <button type="submit" class="btn-principal btn-completo" id="btnConfirmar">
+                <button
+                    type="submit"
+                    id="btnConfirmar"
+                    class="comprar btn-completo"
+                >
                     Confirmar pedido
                 </button>
+
             </form>
         </div>
     </div>
 
-    <!-- VENTANA DE PEDIDOS -->
+    <!-- ================================== -->
+    <!-- MODAL DE CONSULTAR PEDIDOS -->
+    <!-- ================================== -->
+
     <div class="modal" id="modalPedidos">
         <div class="modal-contenido">
-            <button class="cerrar" onclick="cerrarModal('modalPedidos')">×</button>
 
-            <h2>Mis pedidos</h2>
+            <button class="cerrar" onclick="cerrarModal('modalPedidos')">
+                &times;
+            </button>
+
+            <h2>📦 Mis pedidos</h2>
+
             <p class="modal-descripcion">
-                Consulta tus pedidos utilizando el teléfono registrado en tu compra.
+                Consulta tus compras utilizando tu número telefónico.
             </p>
 
             <form id="formConsultarPedidos">
-                <label for="telefonoConsulta">Número de teléfono</label>
+
+                <label for="telefonoConsulta">
+                    Número telefónico
+                </label>
+
                 <input
                     type="tel"
                     id="telefonoConsulta"
                     maxlength="20"
-                    placeholder="Teléfono utilizado en la compra"
-                    required>
+                    placeholder="Escribe tu teléfono"
+                    required
+                >
 
-                <button type="submit" class="btn-principal btn-completo">
+                <button type="submit" class="comprar btn-completo">
                     Consultar pedidos
                 </button>
+
             </form>
 
             <div id="listaPedidos" class="lista-pedidos"></div>
+
         </div>
     </div>
 
     <!-- NOTIFICACIONES -->
     <div id="notificacion" class="notificacion"></div>
 
+    <!-- JAVASCRIPT -->
     <script src="programa.js"></script>
+
 </body>
 </html>

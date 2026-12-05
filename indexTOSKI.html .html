@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papelería Toxqui | Todo para tu Escuela y Oficina</title>
+    <!-- Enlace al archivo CSS externo -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav id="menu-principal">
+        <ul>
+            <li><a href="#articulos">Artículos</a></li>
+            <li><a href="#papel">Papel y Manualidades</a></li>
+            <li><a href="#video-tutorial">Tutorial</a></li>
+            <li><a href="#impresiones">Impresiones</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- CABECERA DEL NEGOCIO -->
+    <header id="header-negocio">
+        <div class="contenedor-logo-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png" alt="Logotipo Papelería Toxqui" class="logo-grande">
+            <div class="textos-header">
+                <h1>Papelería Toxqui</h1>
+                <p>Papelería y Variedades</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="contenedor-principal">
+        <main>
+            <p class="instruccion">Selecciona los productos que deseas comprar para calcular tu total:</p>
+
+            <!-- SECCIÓN DE PRODUCTOS -->
+            <div id="articulos">
+                <h2 class="categoria-titulo">Artículos de Escritorio y Oficina</h2>
+                <div class="grid-productos">
+                    
+                    <!-- Producto 0 -->
+                    <article class="producto">
+                        <div class="etiqueta-oferta">Esencial</div>
+                        <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQxwaBuzc4L_rytazIcyN1ZyHgcHy_isDLYdCwVXYY3kjJOJIR0PHY5oBCwfT0-UeK21ILehi4nvnAD6pp9g3uSGoo50Ri9QQAkLqfGhDgFt7TKivS3hJW5o5FP-t1XCRgLmUr9Y6s&usqp=CAc" alt="Cinta adhesiva">
+                        <div class="info-producto">
+                            <h4>Cinta Adhesiva</h4>
+                            <p>Transparente multiusos.</p>
+                            <span class="precio">$15.00 MXN</span>
+                            <button id="boton0" onclick="seleccionar(0)">Seleccionar</button>
+                            <p id="estado0" class="estado-texto">No seleccionado</p>
+                        </div>
+                    </article>
+
+                    <!-- Producto 1 -->
+                    <article class="producto">
+                        <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQAMNrTgvnGgqwlKHwBbSyV_2Ql9tfi9taGYYMYaHRgr7__fUcglxRhgL7N1iHwZYac1XZR0-bsntz_tFC0NW6NUX8l_B_HsH6yYWrO5LIl&usqp=CAc" alt="Engrapadora">
+                        <div class="info-producto">
+                            <h4>Engrapadora de Oficina</h4>
+                            <p>Metálica resistente.</p>
+                            <span class="precio">$45.00 MXN</span>
+                            <button id="boton1" onclick="seleccionar(1)">Seleccionar</button>
+                            <p id="estado1" class="estado-texto">No seleccionado</p>
+                        </div>
+                    </article>
+
+                    <!-- Producto 2 -->
+                    <article class="producto">
+                        <div class="etiqueta-oferta">Nuevo</div>
+                        <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRI7tFNwzvuqKvdkeQ1UnJ8UOlzwcaUajg7DDaFMbHehM-6EmhZRWtOadoxh8WfU4meQZWipBPYvrn8ozZY5N71Hp5rjVWc6c4eLF_KZElhnm_VN_J_9wQqSE7xEahEWiTDDZWWPWKuwQ&usqp=CAc" alt="Marcadores">
+                        <div class="info-producto">
+                            <h4>Set de Marcadores</h4>
+                            <p>Colores variados permanentes.</p>
+                            <span class="precio">$35.00 MXN</span>
+                            <button id="boton2" onclick="seleccionar(2)">Seleccionar</button>
+                            <p id="estado2" class="estado-texto">No seleccionado</p>
+                        </div>
+                    </article>
+
+                    <!-- Producto 3 -->
+                    <article class="producto">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ29E_K5DyiC2b3lBEBQ4G5QT485tCQlKIIT2XGulG2eA&s=10" alt="Organizador de escritorio">
+                        <div class="info-producto">
+                            <h4>Organizador de Escritorio</h4>
+                            <p>Malla metálica negra.</p>
+                            <span class="precio">$85.00 MXN</span>
+                            <button id="boton3" onclick="seleccionar(3)">Seleccionar</button>
+                            <p id="estado3" class="estado-texto">No seleccionado</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- SECCIÓN: PAPEL Y MANUALIDADES -->
+            <div id="papel" style="margin-top: 40px;">
+                <h2 class="categoria-titulo">Papel y Manualidades</h2>
+                <div class="grid-productos">
+
+                    <!-- Producto 4 -->
+                    <article class="producto">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFrCJlP8cRWBLg2Eg1F_wAJx2naRfFeTWglNtD0NXdDA&s=10" alt="Plastilina">
+                        <div class="info-producto">
+                            <h4>Caja de Plastilina</h4>
+                            <p>Barras de colores flexibles.</p>
+                            <span class="precio">$22.00 MXN</span>
+                            <button id="boton4" onclick="seleccionar(4)">Seleccionar</button>
+                            <p id="estado4" class="estado-texto">No seleccionado</p>
+                        </div>
+                    </article>
+
+                    <!-- Producto 5 -->
+                    <article class="producto">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8qNDyNABkmu86LjNlAo1Tqx_KuTMr7CsvgB5Z9GNpbg&s" alt="Colores de madera">
+                        <div class="info-producto">
+                            <h4>Lápices de Colores</h4>
+                            <p>Caja con 24 piezas.</p>
+                            <span class="precio">$65.00 MXN</span>
+                            <button id="boton5" onclick="seleccionar(5)">Seleccionar</button>
+                            <p id="estado5" class="estado-texto">No seleccionado</p>
+                        </div>
+                    </article>
+
+                    <!-- Producto 6 -->
+                    <article class="producto">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8Hirn8bjbtmY4-UvLNWX7HPfBuxUyCHowMDp2ogpa6w&s=10" alt="Hojas blancas">
+                        <div class="info-producto">
+                            <h4>Hojas Blancas (100h)</h4>
+                            <p>Tamaño carta.</p>
+                            <span class="precio">$25.00 MXN</span>
+                            <button id="boton6" onclick="seleccionar(6)">Seleccionar</button>
+                            <p id="estado6" class="estado-texto">No seleccionado</p>
+                        </div>
+                    </article>
+
+                    <!-- Producto 7 -->
+                    <article class="producto">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTYGxyiW88KuK7WHr3nRDQYS5tohCVTUZLYFubUej5OA&s=10" alt="Hojas de colores">
+                        <div class="info-producto">
+                            <h4>Hojas de Colores (50h)</h4>
+                            <p>Colores surtidos.</p>
+                            <span class="precio">$30.00 MXN</span>
+                            <button id="boton7" onclick="seleccionar(7)">Seleccionar</button>
+                            <p id="estado7" class="estado-texto">No seleccionado</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- BOTÓN PARA COMPRAR / SUMAR TOTAL -->
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="comprar" onclick="comprar()">
+                    Comprar seleccionados
+                </button>
+            </div>
+
+            <!-- SECCIÓN DE VIDEO -->
+            <div id="video-tutorial" class="seccion-video" style="margin-top: 40px;">
+                <h2 class="categoria-titulo" style="border-left-color: #e74c3c; margin-bottom: 5px;">Rincón Creativo: Tutorial de Manualidades</h2>
+                <p style="font-size: 15px; color: #4a5568;">Aprende a realizar divertidas figuras de papel para tus trabajos escolares.</p>
+                <div class="contenedor-video">
+                    <iframe src="https://www.youtube.com/embed/btcmfyfcvHE" title="Tutorial de origami" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- SECCIÓN WHATSAPP -->
+            <div id="impresiones" class="seccion-whatsapp" style="margin-top: 40px;">
+                <h3>📱 ¿Necesitas impresiones o copias urgentes?</h3>
+                <p>Envía tus documentos directamente a nuestro número por WhatsApp.</p>
+                <a href="https://wa.me/525538006146?text=Hola,%20necesito%20imprimir%20unos%20documentos:" target="_blank" class="btn-wa">
+                    💬 Enviar documentos por WhatsApp (55 38 00 61 46)
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer id="contacto">
+        <p>&copy; 2026 Papelería Toxqui. Todos los derechos reservados.</p>
+        <p>📍 Dirección: Ecatepec de Morelos, Colonia San Andrés de la Cañada, C.P. 55300</p>
+        <p>📞 Teléfono / WhatsApp: 55 38 00 61 46</p>
+        <p>📧 Correo Electrónico: toxquironaldo58@gmail.com</p>
+    </footer>
+
+    <!-- Archivo JavaScript -->
+    <script src="programa.js"></script>
+</body>
+</html>
