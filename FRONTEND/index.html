@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Papelería Toxqui: artículos escolares, oficina, papel y manualidades.">
+    <title>Papelería Toxqui | Papelería y Variedades</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor navegacion">
+            <a href="#" class="logo">
+                <span class="logo-icono">✏️</span>
+                <span>
+                    <strong>Papelería Toxqui</strong>
+                    <small>Papelería y Variedades</small>
+                </span>
+            </a>
+
+            <nav>
+                <a href="#articulos">Artículos</a>
+                <a href="#manualidades">Manualidades</a>
+                <a href="#tutorial">Tutorial</a>
+                <a href="#impresiones">Impresiones</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+
+            <div class="acciones-nav">
+                <button class="btn-pedidos" onclick="mostrarPedidos()">
+                    Mis pedidos
+                </button>
+
+                <button class="btn-carrito" onclick="abrirCarrito()">
+                    🛒 Carrito
+                    <span id="contadorCarrito">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="contenedor hero-contenido">
+                <div>
+                    <span class="etiqueta">Todo para tus actividades</span>
+                    <h1>¡Bienvenido a<br><span>Papelería Toxqui!</span></h1>
+                    <p>
+                        Encuentra artículos escolares, productos de oficina,
+                        materiales para manualidades y mucho más.
+                    </p>
+                    <a href="#articulos" class="btn-principal">
+                        Ver productos
+                    </a>
+                </div>
+
+                <div class="hero-imagen">
+                    <div class="hero-icono">📚</div>
+                    <div class="hero-decoracion">✏️ ✂️ 📐</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion productos-seccion" id="articulos">
+            <div class="contenedor">
+                <div class="titulo-seccion">
+                    <span class="etiqueta">Nuestro catálogo</span>
+                    <h2>Artículos disponibles</h2>
+                    <p>Selecciona tus productos y agrégalos al carrito.</p>
+                </div>
+
+                <div class="filtros">
+                    <button class="filtro activo" onclick="filtrarProductos('Todos', this)">
+                        Todos
+                    </button>
+                    <button class="filtro" onclick="filtrarProductos('Artículos', this)">
+                        Artículos
+                    </button>
+                    <button class="filtro" onclick="filtrarProductos('Papel', this)">
+                        Papel
+                    </button>
+                    <button class="filtro" onclick="filtrarProductos('Papel y Manualidades', this)">
+                        Manualidades
+                    </button>
+                </div>
+
+                <div id="catalogo" class="catalogo">
+                    <p class="cargando">Cargando productos...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion tutorial" id="tutorial">
+            <div class="contenedor tutorial-contenido">
+                <div>
+                    <span class="etiqueta">Aprende y crea</span>
+                    <h2>¡Inspírate con nuevas ideas!</h2>
+                    <p>
+                        Descubre actividades y manualidades que puedes
+                        realizar con los materiales de nuestra papelería.
+                    </p>
+                </div>
+
+                <div class="video-contenedor">
+                    <iframe
+                        src="https://www.youtube.com/embed/btcmfyfcvHE"
+                        title="Tutorial de manualidades"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion impresiones" id="impresiones">
+            <div class="contenedor impresiones-contenido">
+                <div class="impresiones-icono">🖨️</div>
+                <div>
+                    <span class="etiqueta">También estamos para ayudarte</span>
+                    <h2>¿Necesitas impresiones o copias?</h2>
+                    <p>
+                        Contáctanos para consultar nuestros servicios
+                        de impresión y copiado.
+                    </p>
+                    <a
+                        href="https://wa.me/525538006146"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-principal">
+                        Contactar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion contacto" id="contacto">
+            <div class="contenedor">
+                <div class="titulo-seccion">
+                    <span class="etiqueta">Estamos para atenderte</span>
+                    <h2>Contáctanos</h2>
+                </div>
+
+                <div class="contacto-grid">
+                    <div class="contacto-item">
+                        <span>📍</span>
+                        <h3>Ubicación</h3>
+                        <p>Colonia San Andrés de la Cañada, Ecatepec de Morelos.</p>
+                        <p>C.P. 55300</p>
+                    </div>
+
+                    <div class="contacto-item">
+                        <span>📞</span>
+                        <h3>Teléfono</h3>
+                        <p>55 38 00 61 46</p>
+                    </div>
+
+                    <div class="contacto-item">
+                        <span>✉️</span>
+                        <h3>Correo electrónico</h3>
+                        <p>toxquironaldo58@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="contenedor">
+            <h3>Papelería Toxqui</h3>
+            <p>Papelería y Variedades</p>
+            <p>© 2026 Papelería Toxqui. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- VENTANA DEL CARRITO -->
+    <div class="modal" id="modalCarrito">
+        <div class="modal-contenido">
+            <button class="cerrar" onclick="cerrarModal('modalCarrito')">×</button>
+
+            <h2>🛒 Mi carrito</h2>
+            <p class="modal-descripcion">Revisa tus productos antes de continuar.</p>
+
+            <div id="contenidoCarrito"></div>
+
+            <div class="total-carrito">
+                <span>Total:</span>
+                <strong id="totalCarrito">$0.00</strong>
+            </div>
+
+            <button class="btn-principal btn-completo" onclick="abrirCheckout()">
+                Continuar con la compra
+            </button>
+        </div>
+    </div>
+
+    <!-- VENTANA DE COMPRA -->
+    <div class="modal" id="modalCheckout">
+        <div class="modal-contenido">
+            <button class="cerrar" onclick="cerrarModal('modalCheckout')">×</button>
+
+            <h2>Finalizar pedido</h2>
+            <p class="modal-descripcion">
+                Completa tus datos para registrar tu pedido.
+            </p>
+
+            <form id="formCompra">
+
+                <label for="cliente">Nombre completo</label>
+                <input
+                    type="text"
+                    id="cliente"
+                    maxlength="100"
+                    placeholder="Tu nombre"
+                    required>
+
+                <label for="telefono">Número de teléfono</label>
+                <input
+                    type="tel"
+                    id="telefono"
+                    maxlength="20"
+                    placeholder="Tu número de contacto"
+                    required>
+
+                <label for="entrega">Forma de entrega</label>
+                <select id="entrega" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="recoger">Recoger en tienda</option>
+                    <option value="domicilio">Entrega a domicilio</option>
+                </select>
+
+                <div id="contenedorDireccion" class="oculto">
+                    <label for="direccion">Dirección de entrega</label>
+                    <textarea
+                        id="direccion"
+                        maxlength="250"
+                        placeholder="Calle, número, colonia y referencias"></textarea>
+                </div>
+
+                <label for="pago">Forma de pago</label>
+                <select id="pago" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="efectivo">Efectivo al recibir o recoger</option>
+                    <option value="simulado">Pago electrónico (simulación)</option>
+                </select>
+
+                <div class="aviso-pago">
+                    El pago electrónico es únicamente una simulación.
+                    No ingreses datos bancarios ni números de tarjetas.
+                </div>
+
+                <div class="resumen-checkout">
+                    <span>Total del pedido:</span>
+                    <strong id="totalCheckout">$0.00</strong>
+                </div>
+
+                <button type="submit" class="btn-principal btn-completo" id="btnConfirmar">
+                    Confirmar pedido
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- VENTANA DE PEDIDOS -->
+    <div class="modal" id="modalPedidos">
+        <div class="modal-contenido">
+            <button class="cerrar" onclick="cerrarModal('modalPedidos')">×</button>
+
+            <h2>Mis pedidos</h2>
+            <p class="modal-descripcion">
+                Consulta tus pedidos utilizando el teléfono registrado en tu compra.
+            </p>
+
+            <form id="formConsultarPedidos">
+                <label for="telefonoConsulta">Número de teléfono</label>
+                <input
+                    type="tel"
+                    id="telefonoConsulta"
+                    maxlength="20"
+                    placeholder="Teléfono utilizado en la compra"
+                    required>
+
+                <button type="submit" class="btn-principal btn-completo">
+                    Consultar pedidos
+                </button>
+            </form>
+
+            <div id="listaPedidos" class="lista-pedidos"></div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIONES -->
+    <div id="notificacion" class="notificacion"></div>
+
+    <script src="programa.js"></script>
+</body>
+</html>

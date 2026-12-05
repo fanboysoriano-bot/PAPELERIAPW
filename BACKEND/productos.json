@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "nombre": "Cinta Adhesiva",
+    "precio": 15,
+    "descripcion": "Cinta adhesiva transparente para uso escolar y de oficina.",
+    "categoria": "Artículos",
+    "imagen": "https://placehold.co/600x400?text=Cinta+Adhesiva",
+    "stock": 50
+  },
+  {
+    "id": 2,
+    "nombre": "Engrapadora de Oficina",
+    "precio": 45,
+    "descripcion": "Engrapadora práctica para documentos y trabajos escolares.",
+    "categoria": "Artículos",
+    "imagen": "https://placehold.co/600x400?text=Engrapadora",
+    "stock": 30
+  },
+  {
+    "id": 3,
+    "nombre": "Set de Marcadores",
+    "precio": 35,
+    "descripcion": "Set de marcadores de colores para trabajos y actividades.",
+    "categoria": "Papel y Manualidades",
+    "imagen": "https://placehold.co/600x400?text=Marcadores",
+    "stock": 40
+  },
+  {
+    "id": 4,
+    "nombre": "Organizador de Escritorio",
+    "precio": 85,
+    "descripcion": "Organizador para mantener tus útiles escolares en orden.",
+    "categoria": "Artículos",
+    "imagen": "https://placehold.co/600x400?text=Organizador",
+    "stock": 20
+  },
+  {
+    "id": 5,
+    "nombre": "Caja de Plastilina",
+    "precio": 22,
+    "descripcion": "Plastilina de colores para actividades escolares y manualidades.",
+    "categoria": "Papel y Manualidades",
+    "imagen": "https://placehold.co/600x400?text=Plastilina",
+    "stock": 35
+  },
+  {
+    "id": 6,
+    "nombre": "Lápices de Colores",
+    "precio": 65,
+    "descripcion": "Juego de lápices de colores para dibujo y actividades escolares.",
+    "categoria": "Papel y Manualidades",
+    "imagen": "https://placehold.co/600x400?text=Lapices+de+Colores",
+    "stock": 25
+  },
+  {
+    "id": 7,
+    "nombre": "Hojas Blancas (100h)",
+    "precio": 25,
+    "descripcion": "Paquete de 100 hojas blancas para impresión y tareas.",
+    "categoria": "Papel",
+    "imagen": "https://placehold.co/600x400?text=Hojas+Blancas",
+    "stock": 60
+  },
+  {
+    "id": 8,
+    "nombre": "Hojas de Colores (50h)",
+    "precio": 30,
+    "descripcion": "Paquete de 50 hojas de colores para trabajos y manualidades.",
+    "categoria": "Papel",
+    "imagen": "https://placehold.co/600x400?text=Hojas+de+Colores",
+    "stock": 45
+  }
+]

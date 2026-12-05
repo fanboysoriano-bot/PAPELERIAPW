@@ -1,0 +1,13 @@
+{
+  "name": "papeleria-toxqui",
+  "version": "1.0.0",
+  "description": "Sistema web de Papelería Toxqui",
+  "main": "programa.js",
+  "scripts": {
+    "start": "node programa.js",
+    "dev": "node --watch programa.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
