@@ -182,8 +182,9 @@ body {
 
 .grid-productos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 25px;
+    align-items: stretch;
 }
 
 /* =========================================
@@ -199,7 +200,9 @@ body {
     transition: transform 0.3s, box-shadow 0.3s;
     display: flex;
     flex-direction: column;
-}
+    height: 100%;
+    min-height: 360px;
+}  flex-direction: column;
 
 .producto:hover {
     transform: translateY(-5px);
@@ -698,113 +701,13 @@ footer p {
 ========================================= */
 
 @media (max-width: 900px) {
-
-    #menu-principal {
-        justify-content: center;
-        flex-wrap: wrap;
-        padding: 12px 15px;
-        gap: 12px;
-    }
-
-    #menu-principal ul {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    body {
-        padding-top: 110px;
+    .grid-productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 600px) {
-
-    #menu-principal {
-        position: absolute;
-    }
-
-    #menu-principal ul {
-        gap: 10px;
-    }
-
-    #menu-principal a {
-        font-size: 12px;
-    }
-
-    .acciones-carrito {
-        justify-content: center;
-        width: 100%;
-    }
-
-    .contenedor-logo-header {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .logo-grande {
-        width: 85px;
-        height: 85px;
-    }
-
-    .textos-header h1 {
-        font-size: 30px;
-    }
-
-    .textos-header p {
-        font-size: 15px;
-    }
-
-    .contenedor-principal {
-        padding: 20px 12px;
-    }
-
-    .categoria-titulo {
-        font-size: 21px;
-    }
-
+@media (max-width: 480px) {
     .grid-productos {
-        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-        gap: 12px;
-    }
-
-    .producto img {
-        height: 145px;
-    }
-
-    .info-producto {
-        padding: 12px;
-    }
-
-    .info-producto h4 {
-        font-size: 15px;
-    }
-
-    .info-producto .precio {
-        font-size: 17px;
-    }
-
-    .info-producto button {
-        font-size: 12px;
-        padding: 10px 6px;
-    }
-
-    .modal {
-        padding: 10px;
-    }
-
-    .modal-contenido {
-        padding: 22px 17px;
-    }
-
-    .item-carrito {
-        flex-wrap: wrap;
-    }
-
-    .contenedor-video {
-        padding-bottom: 56.25%;
-    }
-
-    footer p {
-        font-size: 12px;
+        grid-template-columns: 1fr;
     }
 }
